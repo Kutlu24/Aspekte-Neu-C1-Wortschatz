@@ -1,4 +1,4 @@
-// Globale Variablen
+// Global variables
 let allWords = [];
 let filteredWords = [];
 let currentIndex = 0;
@@ -14,7 +14,7 @@ let typingAnswered = 0;
 let dailyGoal = 10;
 let todayStats = { date: new Date().toDateString(), learned: 0 };
 
-// Fortschritt laden
+// Load progress
 function loadProgress() {
     const saved = localStorage.getItem('learnedWords');
     const savedFav = localStorage.getItem('favoriteWords');
@@ -38,7 +38,7 @@ function loadProgress() {
     }
 }
 
-// Fortschritt speichern
+// Save progress
 function saveProgress() {
     localStorage.setItem('learnedWords', JSON.stringify([...learnedWords]));
     localStorage.setItem('favoriteWords', JSON.stringify([...favoriteWords]));
@@ -47,19 +47,19 @@ function saveProgress() {
     localStorage.setItem('todayStats', JSON.stringify(todayStats));
 }
 
-// Wörter laden
+// Load words
 async function loadWords() {
     try {
         const response = await fetch('kelimeler_web.json');
         allWords = await response.json();
         initializeApp();
     } catch (error) {
-        console.error('Fehler beim Laden:', error);
-        alert('Fehler beim Laden der Wörter!');
+        console.error('Error loading:', error);
+        alert('Error loading words!');
     }
 }
 
-// App initialisieren
+// Initialize app
 function initializeApp() {
     loadProgress();
     populateFilters();
@@ -69,44 +69,44 @@ function initializeApp() {
     showCard();
 }
 
-// Filter befüllen
+// Populate filters
 function populateFilters() {
     const lektions = [...new Set(allWords.map(w => w.lektion))].sort((a, b) => a - b);
     const teils = [...new Set(allWords.map(w => w.teil))].sort((a, b) => a - b);
 
-    console.log('Lektions gefunden:', lektions);
-    console.log('Teils gefunden:', teils);
+    console.log('Lessons found:', lektions);
+    console.log('Parts found:', teils);
 
     const lektionSelect = document.getElementById('lektionFilter');
     if (!lektionSelect) {
-        console.error('lektionFilter element nicht gefunden!');
+        console.error('lektionFilter element not found!');
         return;
     }
     
     lektions.forEach(l => {
         const option = document.createElement('option');
         option.value = l;
-        option.textContent = `Lektion ${l}`;
+        option.textContent = `Lesson ${l}`;
         lektionSelect.appendChild(option);
     });
 
     const teilSelect = document.getElementById('teilFilter');
     if (!teilSelect) {
-        console.error('teilFilter element nicht gefunden!');
+        console.error('teilFilter element not found!');
         return;
     }
     
     teils.forEach(t => {
         const option = document.createElement('option');
         option.value = t;
-        option.textContent = `Teil ${t}`;
+        option.textContent = `Part ${t}`;
         teilSelect.appendChild(option);
     });
     
-    console.log('Filter befüllt: ', lektions.length, 'Lektions,', teils.length, 'Teils');
+    console.log('Filters populated: ', lektions.length, 'lessons,', teils.length, 'parts');
 }
 
-// Filter anwenden
+// Apply filters
 function applyFilters() {
     const lektionFilter = document.getElementById('lektionFilter').value;
     const teilFilter = document.getElementById('teilFilter').value;
@@ -140,7 +140,7 @@ function applyFilters() {
     else if (currentMode === 'review') showReview();
 }
 
-// Statistiken aktualisieren
+// Update stats
 function updateStats() {
     document.getElementById('totalWords').textContent = filteredWords.length;
     document.getElementById('learnedWords').textContent = 
@@ -151,20 +151,20 @@ function updateStats() {
         filteredWords.filter(w => favoriteWords.has(w.id)).length;
 }
 
-// Tägliches Ziel
+// Daily goal
 function updateDailyGoal() {
     document.getElementById('dailyGoalNumber').textContent = dailyGoal;
-    document.getElementById('dailyGoalText').textContent = `${dailyGoal} Wörter`;
+    document.getElementById('dailyGoalText').textContent = `${dailyGoal} words`;
     document.getElementById('todayLearned').textContent = todayStats.learned;
     
     const progress = Math.min((todayStats.learned / dailyGoal) * 100, 100);
     document.getElementById('goalProgressFill').style.width = `${progress}%`;
 }
 
-// Karte anzeigen
+// Show card
 function showCard() {
     if (filteredWords.length === 0) {
-        document.getElementById('wordText').textContent = 'Keine Wörter gefunden';
+        document.getElementById('wordText').textContent = 'No words found';
         return;
     }
 
@@ -172,14 +172,14 @@ function showCard() {
     isFlipped = false;
 
     document.getElementById('wordText').textContent = word.wort;
-    document.getElementById('lektionBadge').textContent = `Lektion ${word.lektion}`;
-    document.getElementById('teilBadge').textContent = `Teil ${word.teil}`;
+    document.getElementById('lektionBadge').textContent = `Lesson ${word.lektion}`;
+    document.getElementById('teilBadge').textContent = `Part ${word.teil}`;
 
     document.getElementById('wordTextBack').textContent = word.wort;
     document.getElementById('grammarText').textContent = word.grammatik;
     document.getElementById('exampleText').textContent = word.beispiel;
-    document.getElementById('lektionBadgeBack').textContent = `Lektion ${word.lektion}`;
-    document.getElementById('teilBadgeBack').textContent = `Teil ${word.teil}`;
+    document.getElementById('lektionBadgeBack').textContent = `Lesson ${word.lektion}`;
+    document.getElementById('teilBadgeBack').textContent = `Part ${word.teil}`;
 
     document.getElementById('cardFront').classList.remove('hidden');
     document.getElementById('cardBack').classList.add('hidden');
@@ -193,32 +193,32 @@ function showCard() {
 
     const learnedBtn = document.getElementById('markLearnedBtn');
     if (learnedWords.has(word.id)) {
-        learnedBtn.textContent = '❌ Als ungelernt markieren';
+        learnedBtn.textContent = '❌ Mark as not learned';
         learnedBtn.classList.remove('btn-primary');
         learnedBtn.classList.add('btn-danger');
     } else {
-        learnedBtn.textContent = '✅ Gelernt';
+        learnedBtn.textContent = '✅ Learned';
         learnedBtn.classList.remove('btn-danger');
         learnedBtn.classList.add('btn-primary');
     }
 }
 
-// Karte umdrehen
+// Flip card
 function flipCard() {
     isFlipped = !isFlipped;
     document.getElementById('cardFront').classList.toggle('hidden', isFlipped);
     document.getElementById('cardBack').classList.toggle('hidden', !isFlipped);
 }
 
-// Audio abspielen
+// Play audio
 function playAudio(audioFile) {
     if (audioFile) {
         const audio = new Audio(`sesler/${audioFile}`);
-        audio.play().catch(e => console.error('Audio Error:', e));
+        audio.play().catch(e => console.error('Audio error:', e));
     }
 }
 
-// Quiz anzeigen
+// Show quiz
 function showQuiz() {
     if (filteredWords.length === 0) return;
 
@@ -243,7 +243,7 @@ function showQuiz() {
     document.getElementById('quizProgressFill').style.width = `${progress}%`;
 }
 
-// Quiz-Antwort prüfen
+// Check quiz answer
 function checkQuizAnswer(isCorrect, element) {
     const options = document.querySelectorAll('.quiz-option');
     options.forEach(opt => opt.style.pointerEvents = 'none');
@@ -261,19 +261,19 @@ function checkQuizAnswer(isCorrect, element) {
     }
 
     quizAnswered++;
-    document.getElementById('quizScore').textContent = `Punktzahl: ${quizScore}/${quizAnswered}`;
+    document.getElementById('quizScore').textContent = `Score: ${quizScore}/${quizAnswered}`;
 
     setTimeout(() => {
         if (currentIndex < filteredWords.length - 1) {
             currentIndex++;
             showQuiz();
         } else {
-            alert(`Quiz abgeschlossen!\nPunktzahl: ${quizScore}/${quizAnswered}\nProzent: ${Math.round((quizScore/quizAnswered)*100)}%`);
+            alert(`Quiz complete!\nScore: ${quizScore}/${quizAnswered}\nPercent: ${Math.round((quizScore/quizAnswered)*100)}%`);
         }
     }, 2000);
 }
 
-// Typing Quiz
+// Typing quiz
 function showTypingQuiz() {
     if (filteredWords.length === 0) return;
 
@@ -287,14 +287,14 @@ function showTypingQuiz() {
     input.disabled = false;
     input.readOnly = false;
     
-    // UI-Fix: Sicherstellen, dass das Input-Feld klickbar und fokussierbar ist
+    // UI fix: make sure the input field is clickable and focusable
     input.style.pointerEvents = 'auto';
     input.style.zIndex = '100';
     
-    // Focus auf Input setzen
+    // Set focus on input
     setTimeout(() => {
         input.focus();
-        // Fallback falls der erste Fokus fehlschlägt
+        // Fallback in case the first focus attempt fails
         if (document.activeElement !== input) {
             input.click();
             input.focus();
@@ -321,27 +321,27 @@ function checkTypingAnswer() {
                 currentIndex++;
                 showTypingQuiz();
             } else {
-                alert(`Schreib-Quiz abgeschlossen!\nPunktzahl: ${typingScore}/${typingAnswered}\nProzent: ${Math.round((typingScore/typingAnswered)*100)}%`);
+                alert(`Writing quiz complete!\nScore: ${typingScore}/${typingAnswered}\nPercent: ${Math.round((typingScore/typingAnswered)*100)}%`);
             }
         }, 1500);
     } else {
         input.classList.add('wrong');
-        input.value = `Falsch! Richtig: ${word.wort}`;
+        input.value = `Wrong! Correct: ${word.wort}`;
         input.disabled = true;
         setTimeout(() => {
             if (currentIndex < filteredWords.length - 1) {
                 currentIndex++;
                 showTypingQuiz();
             } else {
-                alert(`Schreib-Quiz abgeschlossen!\nPunktzahl: ${typingScore}/${typingAnswered}\nProzent: ${Math.round((typingScore/typingAnswered)*100)}%`);
+                alert(`Writing quiz complete!\nScore: ${typingScore}/${typingAnswered}\nPercent: ${Math.round((typingScore/typingAnswered)*100)}%`);
             }
         }, 2500);
     }
 
-    document.getElementById('typingScore').textContent = `Punktzahl: ${typingScore}/${typingAnswered}`;
+    document.getElementById('typingScore').textContent = `Score: ${typingScore}/${typingAnswered}`;
 }
 
-// Wiederholung
+// Review
 function showReview() {
     const today = new Date().toDateString();
     const wordsToReview = filteredWords.filter(w => {
@@ -350,7 +350,7 @@ function showReview() {
     });
 
     if (wordsToReview.length === 0) {
-        document.getElementById('reviewWord').textContent = 'Keine Wörter zur Wiederholung heute! 🎉';
+        document.getElementById('reviewWord').textContent = 'No words to review today! 🎉';
         document.getElementById('reviewGrammar').textContent = '';
         document.getElementById('reviewExample').textContent = '';
         return;
@@ -388,11 +388,11 @@ function rateReview(difficulty) {
         currentIndex++;
         showReview();
     } else {
-        alert('Wiederholung abgeschlossen! 🎉');
+        alert('Review complete! 🎉');
     }
 }
 
-// Favorit
+// Favorite
 function toggleFavorite() {
     const word = filteredWords[currentIndex];
     if (favoriteWords.has(word.id)) {
@@ -406,7 +406,7 @@ function toggleFavorite() {
     else if (currentMode === 'review') showReview();
 }
 
-// Gelernt markieren
+// Mark as learned
 function markAsLearned() {
     const word = filteredWords[currentIndex];
     if (learnedWords.has(word.id)) {
@@ -432,7 +432,7 @@ function markAsLearned() {
     showCard();
 }
 
-// Statistiken anzeigen
+// Show stats
 function showStats() {
     document.getElementById('statTotal').textContent = allWords.length;
     document.getElementById('statLearned').textContent = learnedWords.size;
@@ -470,7 +470,7 @@ function showStats() {
     document.getElementById('statsModal').classList.remove('hidden');
 }
 
-// Event Listeners
+// Event listeners
 document.getElementById('flashcard').addEventListener('click', (e) => {
     if (!e.target.closest('.favorite-btn') && !e.target.closest('.audio-btn')) {
         flipCard();
@@ -563,7 +563,7 @@ document.getElementById('statsModal').addEventListener('click', (e) => {
 });
 
 document.getElementById('resetProgressBtn').addEventListener('click', () => {
-    if (confirm('Der gesamte Fortschritt wird zurückgesetzt. Sind Sie sicher?')) {
+    if (confirm('All progress will be reset. Are you sure?')) {
         learnedWords.clear();
         favoriteWords.clear();
         reviewSchedule = {};
@@ -601,13 +601,13 @@ document.querySelectorAll('.tab').forEach(tab => {
             document.getElementById('quizMode').classList.remove('hidden');
             quizScore = 0;
             quizAnswered = 0;
-            document.getElementById('quizScore').textContent = 'Punktzahl: 0/0';
+            document.getElementById('quizScore').textContent = 'Score: 0/0';
             showQuiz();
         } else if (currentMode === 'typing') {
             document.getElementById('typingMode').classList.remove('hidden');
             typingScore = 0;
             typingAnswered = 0;
-            document.getElementById('typingScore').textContent = 'Punktzahl: 0/0';
+            document.getElementById('typingScore').textContent = 'Score: 0/0';
             showTypingQuiz();
         } else if (currentMode === 'review') {
             document.getElementById('reviewMode').classList.remove('hidden');
@@ -616,7 +616,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     });
 });
 
-// Tastaturkürzel
+// Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
     if (currentMode === 'flashcard') {
         if (e.key === 'ArrowLeft' && currentIndex > 0) {
@@ -639,6 +639,6 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// App starten
+// Start app
 loadWords();
 ;

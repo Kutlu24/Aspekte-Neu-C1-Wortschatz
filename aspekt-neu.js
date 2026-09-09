@@ -51,8 +51,8 @@ async function init() {
         
         setupEventListeners();
     } catch (error) {
-        console.error("Fehler beim Laden der Daten:", error);
-        alert("Fehler beim Laden der Vokabeln.");
+        console.error("Error loading data:", error);
+        alert("Error loading vocabulary.");
     }
 }
 
@@ -113,7 +113,7 @@ function setupKapitelFilter() {
     sortedKapitel.forEach(k => {
         const option = document.createElement('option');
         option.value = k;
-        option.textContent = `Kapitel ${k}`;
+        option.textContent = `Chapter ${k}`;
         dom.kapitelFilter.appendChild(option);
     });
 }
@@ -155,7 +155,7 @@ function updateUI() {
 
 function showCurrentWord() {
     if (filteredWords.length === 0) {
-        dom.wordText.textContent = "Keine Wörter gefunden";
+        dom.wordText.textContent = "No words found";
         dom.translationText.textContent = "";
         dom.exampleText.textContent = "";
         dom.kapitelBadge.textContent = "-";
@@ -166,10 +166,10 @@ function showCurrentWord() {
     const word = filteredWords[currentIndex];
     dom.wordText.textContent = word.deutsch;
     dom.wordTextBack.textContent = word.deutsch;
-    dom.translationText.textContent = word[selectedLanguage] || "Keine Übersetzung";
-    dom.exampleText.textContent = word.beispiel || "Kein Beispiel vorhanden.";
-    dom.kapitelBadge.textContent = `Kapitel ${word.kapitel}`;
-    dom.kapitelBadgeBack.textContent = `Kapitel ${word.kapitel}`;
+    dom.translationText.textContent = word[selectedLanguage] || "No translation";
+    dom.exampleText.textContent = word.beispiel || "No example available.";
+    dom.kapitelBadge.textContent = `Chapter ${word.kapitel}`;
+    dom.kapitelBadgeBack.textContent = `Chapter ${word.kapitel}`;
     
     dom.favoriteBtn.textContent = favoriteWords.has(word.id) ? '★' : '☆';
     dom.favoriteBtn.style.color = favoriteWords.has(word.id) ? '#fbbf24' : '#ccc';
@@ -265,7 +265,7 @@ function setupEventListeners() {
     });
 
     document.getElementById('resetProgressBtn').addEventListener('click', () => {
-        if (confirm("Möchten Sie Ihren gesamten Fortschritt für dieses Modul wirklich zurücksetzen?")) {
+        if (confirm("Are you sure you want to reset all progress for this module?")) {
             learnedWords.clear();
             favoriteWords.clear();
             saveProgress();
@@ -307,7 +307,7 @@ function setupEventListeners() {
 
 function showCurrentQuiz() {
     if (filteredWords.length < 4) {
-        dom.quizWord.textContent = "Nicht genug Wörter für ein Quiz (min. 4 benötigt)";
+        dom.quizWord.textContent = "Not enough words for a quiz (min. 4 required)";
         dom.quizOptions.innerHTML = "";
         return;
     }
@@ -369,7 +369,7 @@ function handleQuizAnswer(element, isCorrect) {
 }
 
 function updateQuizScore() {
-    dom.quizScore.textContent = `Punktzahl: ${quizScore.correct}/${quizScore.total}`;
+    dom.quizScore.textContent = `Score: ${quizScore.correct}/${quizScore.total}`;
 }
 
 // Global exposure for HTML onclicks

@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aspekt Neu C1 - Mehrsprachiger Vokabeltrainer</title>
+    <title>Aspekt Neu C1 - Multilingual Vocabulary Trainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,28 +15,27 @@
         }
 
         :root {
-            --primary: #667eea;
-            --secondary: #764ba2;
+            --primary: #1f3a5f;
+            --primary-dark: #14263f;
+            --secondary: #c9974a;
+            --secondary-dark: #a97a35;
             --success: #4ade80;
             --warning: #fbbf24;
             --danger: #f87171;
-            --info: #38bdf8;
+            --info: #5b7a8c;
+            --bg: #f7f6f3;
+            --ink: #24344a;
+            --muted: #64748b;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
+            font-family: var(--font-body);
+            background: radial-gradient(ellipse at top, #eee7d8 0%, var(--bg) 55%);
             min-height: 100vh;
             padding: 20px;
-            color: #333;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            color: var(--ink);
         }
 
         .container {
@@ -52,19 +54,21 @@
 
         .lang-header {
             text-align: center;
-            color: white;
+            color: var(--ink);
             margin-bottom: 50px;
         }
 
         .lang-header h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
             font-size: 3rem;
             margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: var(--primary);
         }
 
         .lang-subtitle {
             font-size: 1.5rem;
-            opacity: 0.95;
+            color: var(--muted);
         }
 
         .language-grid {
@@ -114,14 +118,16 @@
 
         header {
             text-align: center;
-            color: white;
+            color: var(--ink);
             margin-bottom: 30px;
         }
 
         h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
             font-size: 2.5rem;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: var(--primary);
         }
 
         .top-bar {
@@ -173,7 +179,7 @@
 
         .back-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(56,189,248,0.4);
+            box-shadow: 0 5px 15px rgba(91,122,140,0.4);
         }
 
         .stats {
@@ -184,25 +190,26 @@
         }
 
         .stat-item {
-            background: rgba(255,255,255,0.25);
+            background: white;
             padding: 15px;
             border-radius: 15px;
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(255,255,255,0.3);
+            border: 1px solid #e7e2d6;
+            box-shadow: 0 4px 14px rgba(31,58,95,0.08);
             text-align: center;
-            color: white;
+            color: var(--ink);
             transition: all 0.3s;
         }
 
         .stat-item:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(31,58,95,0.15);
         }
 
         .stat-item strong {
             display: block;
             font-size: 1.8rem;
             margin-top: 5px;
+            color: var(--primary);
         }
 
         .controls {
@@ -267,7 +274,7 @@
         select:focus, input:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+            box-shadow: 0 0 0 3px rgba(31,58,95,0.1);
         }
 
         .action-buttons {
@@ -293,7 +300,7 @@
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 20px rgba(31, 58, 95, 0.4);
         }
 
         .btn-secondary {
@@ -397,7 +404,7 @@
         .progress-bar {
             width: 100%;
             height: 10px;
-            background: rgba(255,255,255,0.3);
+            background: #e7e2d6;
             border-radius: 10px;
             overflow: hidden;
             margin-bottom: 20px;
@@ -405,15 +412,8 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--success), var(--info), var(--primary));
-            background-size: 200% 100%;
-            animation: progressFlow 2s linear infinite;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
             transition: width 0.5s;
-        }
-
-        @keyframes progressFlow {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 200% 0%; }
         }
 
         .flip-hint {
@@ -477,25 +477,25 @@
 </head>
 <body>
     <div class="container">
-        <!-- Dil Seçim Ekranı -->
+        <!-- Language Selection Screen -->
         <div id="languageSelection" class="language-selection">
             <div class="lang-header">
                 <h1>🌍 Aspekt Neu C1</h1>
-                <p class="lang-subtitle">Wähle deine Muttersprache</p>
-                <p style="margin-top: 10px; opacity: 0.9;">879 Wörter in 6 Sprachen</p>
+                <p class="lang-subtitle">Choose your native language</p>
+                <p style="margin-top: 10px; opacity: 0.9;">879 words in 6 languages</p>
             </div>
 
             <div class="language-grid">
                 <div class="lang-card" onclick="selectLanguage('turkisch', '🇹🇷', 'Türkçe')">
                     <div class="lang-flag">🇹🇷</div>
                     <div class="lang-name">Türkçe</div>
-                    <div class="lang-native">Türkisch</div>
+                    <div class="lang-native">Turkish</div>
                 </div>
 
                 <div class="lang-card" onclick="selectLanguage('chinesisch', '🇨🇳', '中文')">
                     <div class="lang-flag">🇨🇳</div>
                     <div class="lang-name">中文</div>
-                    <div class="lang-native">Chinesisch</div>
+                    <div class="lang-native">Chinese</div>
                 </div>
 
                 <div class="lang-card" onclick="selectLanguage('farsi', '🇮🇷', 'فارسی')">
@@ -507,43 +507,43 @@
                 <div class="lang-card" onclick="selectLanguage('armenisch', '🇦🇲', 'Հայերեն')">
                     <div class="lang-flag">🇦🇲</div>
                     <div class="lang-name">Հայերեն</div>
-                    <div class="lang-native">Armenisch</div>
+                    <div class="lang-native">Armenian</div>
                 </div>
 
                 <div class="lang-card" onclick="selectLanguage('kurdisch', '🕊️', 'Kurdî')">
                     <div class="lang-flag">🕊️</div>
                     <div class="lang-name">Kurdî</div>
-                    <div class="lang-native">Kurdisch</div>
+                    <div class="lang-native">Kurdish</div>
                 </div>
 
                 <div class="lang-card" onclick="selectLanguage('ukrainisch', '🇺🇦', 'Українська')">
                     <div class="lang-flag">🇺🇦</div>
                     <div class="lang-name">Українська</div>
-                    <div class="lang-native">Ukrainisch</div>
+                    <div class="lang-native">Ukrainian</div>
                 </div>
             </div>
 
             <div style="margin-top: 30px;">
                 <button class="back-btn" onclick="window.location.href='index.html'">
-                    ← Zurück zur Modulauswahl
+                    ← Back to module selection
                 </button>
             </div>
         </div>
 
-        <!-- Ana Uygulama -->
+        <!-- Main App -->
         <div id="mainApp" class="main-app">
             <div class="top-bar">
                 <div class="language-display">
                     <span id="currentLangFlag">🇹🇷</span>
-                    <span>Deutsch ↔</span>
+                    <span>German ↔</span>
                     <span id="currentLangName">Türkçe</span>
                 </div>
                 <div style="display: flex; gap: 10px;">
                     <button class="change-lang-btn" onclick="changeLanguage()">
-                        🌍 Sprache ändern
+                        🌍 Change language
                     </button>
                     <button class="back-btn" onclick="window.location.href='index.html'">
-                        ← Zurück
+                        ← Back
                     </button>
                 </div>
             </div>
@@ -552,54 +552,54 @@
                 <h1>🇩🇪 Aspekt Neu C1</h1>
                 <div class="stats">
                     <div class="stat-item">
-                        📚 Gesamt<strong id="totalWords">0</strong>
+                        📚 Total<strong id="totalWords">0</strong>
                     </div>
                     <div class="stat-item">
-                        ✅ Gelernt<strong id="learnedWords">0</strong>
+                        ✅ Learned<strong id="learnedWords">0</strong>
                     </div>
                     <div class="stat-item">
-                        🎯 Übrig<strong id="remainingWords">0</strong>
+                        🎯 Remaining<strong id="remainingWords">0</strong>
                     </div>
                     <div class="stat-item">
-                        ⭐ Favoriten<strong id="favoriteWords">0</strong>
+                        ⭐ Favorites<strong id="favoriteWords">0</strong>
                     </div>
                 </div>
             </header>
 
             <div class="controls">
                 <div class="tabs">
-                    <button class="tab active" data-mode="flashcard">📇 Lernkarten</button>
+                    <button class="tab active" data-mode="flashcard">📇 Flashcards</button>
                     <button class="tab" data-mode="quiz">🎯 Quiz</button>
                 </div>
 
                 <div class="filters">
                     <div class="filter-group">
-                        <label for="kapitelFilter">Kapitel</label>
+                        <label for="kapitelFilter">Chapter</label>
                         <select id="kapitelFilter">
-                            <option value="all">Alle</option>
+                            <option value="all">All</option>
                         </select>
                     </div>
                     <div class="filter-group">
-                        <label for="searchInput">Suchen</label>
-                        <input type="text" id="searchInput" placeholder="Wort suchen...">
+                        <label for="searchInput">Search</label>
+                        <input type="text" id="searchInput" placeholder="Search word...">
                     </div>
                     <div class="filter-group">
                         <label for="favoriteFilter">Filter</label>
                         <select id="favoriteFilter">
-                            <option value="all">Alle Wörter</option>
-                            <option value="favorites">Nur Favoriten</option>
-                            <option value="notLearned">Nicht gelernt</option>
+                            <option value="all">All words</option>
+                            <option value="favorites">Favorites only</option>
+                            <option value="notLearned">Not learned</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="action-buttons">
-                    <button class="btn-primary" id="shuffleBtn">🔀 Mischen</button>
-                    <button class="btn-secondary" id="resetProgressBtn">🔄 Zurücksetzen</button>
+                    <button class="btn-primary" id="shuffleBtn">🔀 Shuffle</button>
+                    <button class="btn-secondary" id="resetProgressBtn">🔄 Reset</button>
                 </div>
             </div>
 
-            <!-- Lernkarten Modus -->
+            <!-- Flashcard Mode -->
             <div id="flashcardMode">
                 <div class="progress-bar">
                     <div class="progress-fill" id="progressFill" style="width: 0%"></div>
@@ -608,53 +608,51 @@
                 <div class="card" id="flashcard">
                     <button class="favorite-btn" id="favoriteBtn">☆</button>
                     <div class="card-front" id="cardFront">
-                        <div class="card-word" id="wordText">Wörter werden geladen...</div>
+                        <div class="card-word" id="wordText">Loading words...</div>
                         <div class="card-meta">
-                            <span class="badge" id="kapitelBadge">Kapitel -</span>
+                            <span class="badge" id="kapitelBadge">Chapter -</span>
                         </div>
-                        <div class="flip-hint">👆 Klicken zum Umdrehen</div>
+                        <div class="flip-hint">👆 Click to flip</div>
                     </div>
                     <div class="card-back hidden" id="cardBack">
                         <div class="card-word" id="wordTextBack"></div>
                         <div class="card-translation" id="translationText"></div>
                         <div class="card-example" id="exampleText"></div>
                         <div class="card-meta">
-                            <span class="badge" id="kapitelBadgeBack">Kapitel -</span>
+                            <span class="badge" id="kapitelBadgeBack">Chapter -</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="navigation">
-                    <button class="btn-secondary" id="prevBtn">⬅️ Zurück</button>
-                    <button class="btn-primary" id="markLearnedBtn">✅ Gelernt</button>
-                    <button class="btn-secondary" id="nextBtn">Weiter ➡️</button>
+                    <button class="btn-secondary" id="prevBtn">⬅️ Back</button>
+                    <button class="btn-primary" id="markLearnedBtn">✅ Learned</button>
+                    <button class="btn-secondary" id="nextBtn">Next ➡️</button>
                 </div>
             </div>
 
-            <!-- Quiz Modus -->
+            <!-- Quiz Mode -->
             <div id="quizMode" class="hidden">
                 <div class="progress-bar">
                     <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
                 </div>
 
                 <div class="card" id="quizCard">
-                    <div class="card-word" id="quizWord">Quiz wird geladen...</div>
+                    <div class="card-word" id="quizWord">Loading quiz...</div>
                     <div class="quiz-options" id="quizOptions"></div>
                 </div>
 
                 <div class="navigation">
-                    <button class="btn-secondary" id="quizPrevBtn">⬅️ Zurück</button>
+                    <button class="btn-secondary" id="quizPrevBtn">⬅️ Back</button>
                     <div style="text-align: center;">
-                        <strong id="quizScore">Punktzahl: 0/0</strong>
+                        <strong id="quizScore">Score: 0/0</strong>
                     </div>
-                    <button class="btn-secondary" id="quizNextBtn">Weiter ➡️</button>
+                    <button class="btn-secondary" id="quizNextBtn">Next ➡️</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script src="aspekt-neu.js"></script>
-</body>
-</html>
 </body>
 </html>

@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deutsch C1 Vokabeltrainer - Modulauswahl</title>
+    <title>German C1 Vocabulary Trainer - Module Selection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -11,22 +14,26 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary: #1f3a5f;
+            --primary-dark: #14263f;
+            --secondary: #c9974a;
+            --secondary-dark: #a97a35;
+            --bg: #f7f6f3;
+            --ink: #24344a;
+            --muted: #64748b;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
+            font-family: var(--font-body);
+            background: radial-gradient(ellipse at top, #eee7d8 0%, var(--bg) 55%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
         }
 
         .container {
@@ -36,21 +43,23 @@
 
         header {
             text-align: center;
-            color: white;
+            color: var(--ink);
             margin-bottom: 50px;
         }
 
         h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
             font-size: 3rem;
             margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: var(--primary);
             animation: fadeInDown 0.8s ease;
         }
 
         .subtitle {
             font-size: 1.3rem;
-            opacity: 0.95;
-            font-weight: 300;
+            color: var(--muted);
+            font-weight: 400;
         }
 
         @keyframes fadeInDown {
@@ -107,7 +116,7 @@
             left: 0;
             width: 100%;
             height: 5px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
         }
 
         .module-icon {
@@ -116,9 +125,10 @@
         }
 
         .module-title {
+            font-family: var(--font-display);
             font-size: 1.8rem;
-            font-weight: 700;
-            color: #667eea;
+            font-weight: 600;
+            color: var(--primary);
             margin-bottom: 10px;
         }
 
@@ -159,7 +169,7 @@
         }
 
         .module-btn {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
             border: none;
             padding: 15px 40px;
@@ -174,14 +184,14 @@
 
         .module-btn:hover {
             transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+            box-shadow: 0 10px 30px rgba(31, 58, 95, 0.4);
         }
 
         .badge {
             position: absolute;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #4ade80, #22c55e);
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
             color: white;
             padding: 5px 15px;
             border-radius: 20px;
@@ -202,59 +212,59 @@
 <body>
     <div class="container">
         <header>
-            <h1>🇩🇪 Deutsch C1 Vokabeltrainer</h1>
-            <p class="subtitle">Wähle deinen Lernmodus</p>
+            <h1>🇩🇪 German C1 Vocabulary Trainer</h1>
+            <p class="subtitle">Choose your learning mode</p>
         </header>
 
         <div class="modules">
-            <!-- Modul 1: Vokabelliste -->
+            <!-- Module 1: Vokabelliste -->
             <div class="module-card" onclick="window.location.href='vokabelliste.html'">
-                <span class="badge">Mit Audio</span>
+                <span class="badge">With Audio</span>
                 <div class="module-icon">📚</div>
-                <h2 class="module-title">Modul 1</h2>
-                <p class="module-subtitle">Vokabelliste</p>
-                
+                <h2 class="module-title">Module 1</h2>
+                <p class="module-subtitle">Vocabulary List</p>
+
                 <div class="module-stats">
-                    <div class="stat">626 Wörter</div>
+                    <div class="stat">626 words</div>
                 </div>
 
                 <div class="module-features">
                     <div class="feature">
                         <span class="feature-icon">🔊</span>
-                        <span>Audio für 625 Wörter</span>
+                        <span>Audio for 625 words</span>
                     </div>
                     <div class="feature">
                         <span class="feature-icon">📝</span>
-                        <span>Alle mit Beispielsätzen</span>
+                        <span>All with example sentences</span>
                     </div>
                     <div class="feature">
                         <span class="feature-icon">📖</span>
-                        <span>Lektion 1-10, Teil 1-8</span>
+                        <span>Lessons 1-10, Parts 1-8</span>
                     </div>
                     <div class="feature">
                         <span class="feature-icon">🎯</span>
-                        <span>4 Quiz-Modi</span>
+                        <span>4 quiz modes</span>
                     </div>
                 </div>
 
-                <button class="module-btn">Starten →</button>
+                <button class="module-btn">Start →</button>
             </div>
 
-            <!-- Modul 2: Aspekt Neu C1 -->
+            <!-- Module 2: Aspekt Neu C1 -->
             <div class="module-card" onclick="window.location.href='aspekt-neu.html'">
-                <span class="badge">6 Sprachen</span>
+                <span class="badge">6 Languages</span>
                 <div class="module-icon">🌍</div>
-                <h2 class="module-title">Modul 2</h2>
+                <h2 class="module-title">Module 2</h2>
                 <p class="module-subtitle">Aspekt Neu C1</p>
-                
+
                 <div class="module-stats">
-                    <div class="stat">879 Wörter</div>
+                    <div class="stat">879 words</div>
                 </div>
 
                 <div class="module-features">
                     <div class="feature">
                         <span class="feature-icon">🌐</span>
-                        <span>6 Sprachen verfügbar</span>
+                        <span>6 languages available</span>
                     </div>
                     <div class="feature">
                         <span class="feature-icon">🇹🇷🇨🇳🇮🇷</span>
@@ -262,20 +272,20 @@
                     </div>
                     <div class="feature">
                         <span class="feature-icon">📖</span>
-                        <span>Kapitel 1-10</span>
+                        <span>Chapters 1-10</span>
                     </div>
                     <div class="feature">
                         <span class="feature-icon">🎯</span>
-                        <span>Mehrsprachige Quiz</span>
+                        <span>Multilingual quiz</span>
                     </div>
                 </div>
 
-                <button class="module-btn">Starten →</button>
+                <button class="module-btn">Start →</button>
             </div>
         </div>
 
-        <div style="text-align: center; margin-top: 40px; color: white; font-size: 1.1rem;">
-            <p>📊 Gesamt: <strong>1505 Wörter</strong> für dein C1-Niveau</p>
+        <div style="text-align: center; margin-top: 40px; color: var(--ink); font-size: 1.1rem;">
+            <p>📊 Total: <strong>1505 words</strong> for your C1 level</p>
         </div>
     </div>
 </body>
