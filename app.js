@@ -341,11 +341,57 @@ function checkTypingAnswer() {
     document.getElementById('typingScore').textContent = `Score: ${typingScore}/${typingAnswered}`;
 }
 
+// Spaced repetition: FSRS-4.5 (Free Spaced Repetition Scheduler, as in open-spaced-repetition/ts-fsrs)
+// with its published default weights. Intervals grow with each successful review instead of the
+// old fixed 1/3/7 days. Ratings: hard = 2, medium = 3 (Good), easy = 4 (Easy).
+const FSRS_W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367,
+                1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
+const FSRS_DECAY = -0.5, FSRS_FACTOR = 19 / 81, MAX_INTERVAL_DAYS = 365;
+const RATING = { hard: 2, medium: 3, easy: 4 };
+
+function isoDay(d) {
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function clampD(d) { return Math.min(10, Math.max(1, d)); }
+
+// Entries saved by the old fixed-interval version have toDateString() dates and no stability.
+function normalizeCard(c) {
+    if (!c) return null;
+    if (c.stability) return c;
+    const iso = v => { const d = new Date(v); return isNaN(d) ? isoDay(new Date()) : isoDay(d); };
+    return { difficulty: 5, stability: c.interval || 1, lastReview: iso(c.lastReview),
+             nextReview: iso(c.nextReview), interval: c.interval || 1, reps: 1 };
+}
+
+function scheduleCard(prev, rating, now = new Date()) {
+    const w = FSRS_W;
+    let difficulty, stability;
+    if (!prev) {
+        stability = w[rating - 1];
+        difficulty = clampD(w[4] - (rating - 3) * w[5]);
+    } else {
+        const elapsed = Math.max(0, Math.round((new Date(isoDay(now)) - new Date(prev.lastReview)) / 86400000));
+        const retr = Math.pow(1 + FSRS_FACTOR * elapsed / prev.stability, FSRS_DECAY);
+        const d0Easy = clampD(w[4] - (4 - 3) * w[5]);
+        difficulty = clampD(w[7] * d0Easy + (1 - w[7]) * (prev.difficulty - w[6] * (rating - 3)));
+        const bonus = rating === 2 ? w[15] : rating === 4 ? w[16] : 1;
+        stability = prev.stability * (1 + Math.exp(w[8]) * (11 - difficulty) *
+            Math.pow(prev.stability, -w[9]) * (Math.exp((1 - retr) * w[10]) - 1) * bonus);
+    }
+    // never schedule a successful review sooner than tomorrow, and cap at a year
+    const interval = Math.min(MAX_INTERVAL_DAYS, Math.max(1, Math.round(stability)));
+    const next = new Date(now);
+    next.setDate(next.getDate() + interval);
+    return { difficulty, stability, interval, reps: (prev ? prev.reps || 1 : 0) + 1,
+             lastReview: isoDay(now), nextReview: isoDay(next) };
+}
+
 // Review
 function showReview() {
-    const today = new Date().toDateString();
+    const today = isoDay(new Date());
     const wordsToReview = filteredWords.filter(w => {
-        const schedule = reviewSchedule[w.id];
+        const schedule = normalizeCard(reviewSchedule[w.id]);
         return schedule && schedule.nextReview <= today && learnedWords.has(w.id);
     });
 
@@ -369,18 +415,8 @@ function showReview() {
 }
 
 function rateReview(difficulty) {
-    const today = new Date();
     const word = filteredWords[currentIndex];
-    
-    let interval = difficulty === 'easy' ? 7 : difficulty === 'medium' ? 3 : 1;
-    const nextReview = new Date(today);
-    nextReview.setDate(nextReview.getDate() + interval);
-
-    reviewSchedule[word.id] = {
-        lastReview: today.toDateString(),
-        nextReview: nextReview.toDateString(),
-        interval: interval
-    };
+    reviewSchedule[word.id] = scheduleCard(normalizeCard(reviewSchedule[word.id]), RATING[difficulty] || 3);
 
     saveProgress();
 
@@ -416,15 +452,11 @@ function markAsLearned() {
         learnedWords.add(word.id);
         todayStats.learned++;
         
-        const today = new Date();
-        const nextReview = new Date(today);
-        nextReview.setDate(nextReview.getDate() + 1);
-        
-        reviewSchedule[word.id] = {
-            lastReview: today.toDateString(),
-            nextReview: nextReview.toDateString(),
-            interval: 1
-        };
+        // first review tomorrow; FSRS takes over from the first rating
+        const today = new Date(), tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        reviewSchedule[word.id] = { difficulty: 5, stability: 1, interval: 1, reps: 0,
+                                    lastReview: isoDay(today), nextReview: isoDay(tomorrow) };
     }
     saveProgress();
     updateStats();
